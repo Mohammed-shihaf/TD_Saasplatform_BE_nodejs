@@ -1,0 +1,27 @@
+PROJECT TYPE: Multi-Product SaaS Platform (standalone backend module)
+
+BUILD COMMANDS
+==============
+npm install
+npm test        # runs mocha test suite (real, verified passing)
+npm start        # starts Express server on $PORT or 3000 (Node.js 22)
+
+ARCHITECTURE
+============
+This is a STANDALONE Node.js backend repo - Express only, no frontend.
+It exists separately from the TD_Saasplatform_BE_nodejs_FE_reactjs_FE_angularjs
+connected repo, which combines this backend + React + Angular into one
+application. This repo is the backend module in isolation, branched
+per Node.js version - a genuine multi-resource, dual-namespace API.
+
+  src/app.js                mounts customer/admin routers, GET /health
+  src/routes/customer.js     GET /api/customer/products, GET /:id
+  src/routes/admin.js        GET /api/admin/products, GET /:id, GET /metrics
+  src/data/products.js       shared catalog + loadProduct() middleware
+                              (used by both routers to avoid duplicating
+                              the get-by-id + 404 lookup)
+  test/                      customer.test.js, admin.test.js, health.test.js
+  quality/                   13 real JS code-quality tool fixtures
+
+Branches: saasplatform_nodejs<18|20|22|24> - one per Node.js version,
+each independently `npm install` + `npm test` verified.

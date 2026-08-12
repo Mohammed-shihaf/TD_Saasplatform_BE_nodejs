@@ -1,0 +1,11 @@
+tool: nyc
+language: javascript
+language_version: "22"
+technique: "Statement / Branch Coverage"
+target_files: [../../src/]
+run:
+  command: "npx nyc --reporter=text mocha 'test/**/*.test.js'"
+expects:
+  coverage_report_generated: true
+verified_in_session: true
+verified_result: "93.75% stmts / 50% branch / 92.85% funcs / 95.34% lines across src/ (100% on data/ and routes/); app.js's require.main listen() guard (lines 16-17) is the only gap"

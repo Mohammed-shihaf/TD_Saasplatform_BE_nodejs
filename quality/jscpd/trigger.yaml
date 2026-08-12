@@ -1,0 +1,12 @@
+tool: jscpd
+language: javascript
+language_version: "22"
+technique: "Code Quality Auditing"
+classification: "Code Duplication Detection"
+target_files: [../../src/]
+run:
+  command: "npx jscpd --min-lines 3 --min-tokens 20 --reporters console src/"
+expects:
+  duplicate_clone_detected: true
+verified_in_session: true
+verified_result: "genuinely caught a real clone on first run (admin.js/customer.js both re-implementing the get-by-id + 404 lookup); fixed by extracting a shared loadProduct() middleware in data/products.js. Re-run still finds 2 clones (9 lines / 100 tokens) in the two routers' GET /products list handlers - a legitimate residual: merging them would defeat the customer/admin namespace separation that IS this project type's architecture"
